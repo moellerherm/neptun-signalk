@@ -211,7 +211,9 @@ module.exports = function (app) {
     if (w.source) meta.push(String(w.source).toUpperCase())
     if (w.valid_until) meta.push(t().until + ' ' + new Date(w.valid_until * 1000).toISOString().slice(0, 10))
     if (meta.length) lines.push('(' + meta.join(' · ') + ')')
-    if (w.attribution) lines.push(w.attribution)
+    if (w.attribution) lines.push(Array.isArray(w.attribution) ? w.attribution.join(' ') : w.attribution)
+    // direkter Link auf das Original auch im Text — nicht jeder Plotter zeigt `url` (USCG-Bedingung 11.12.2026)
+    if (w.link) lines.push(w.link)
     return lines.join('\n')
   }
 
